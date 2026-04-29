@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Code Animation</title>
+
+<style>
+body {
+  background: #0d1117;
+  color: #00ff9c;
+  font-family: "Courier New", monospace;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  width: 600px;
+  border: 2px solid #00ff9c;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 20px #00ff9c;
+}
+
+.typing {
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 3px solid #00ff9c;
+  width: 0;
+  animation: typing 4s steps(40, end) forwards, blink 0.7s infinite;
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+@keyframes blink {
+  50% { border-color: transparent }
+}
+
+.glitch {
+  position: relative;
+  color: #00ff9c;
+  font-size: 18px;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+}
+
+.glitch::before {
+  animation: glitchTop 1s infinite;
+  color: red;
+}
+
+.glitch::after {
+  animation: glitchBottom 1s infinite;
+  color: blue;
+}
+
+@keyframes glitchTop {
+  0% { clip-path: inset(0 0 80% 0); transform: translate(-2px, -2px); }
+  50% { clip-path: inset(0 0 60% 0); transform: translate(2px, 2px); }
+  100% { clip-path: inset(0 0 80% 0); transform: translate(-2px, -2px); }
+}
+
+@keyframes glitchBottom {
+  0% { clip-path: inset(80% 0 0 0); transform: translate(2px, 2px); }
+  50% { clip-path: inset(60% 0 0 0); transform: translate(-2px, -2px); }
+  100% { clip-path: inset(80% 0 0 0); transform: translate(2px, 2px); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="typing glitch" data-text="> Initializing AI System...">
+    > Initializing AI System...
+  </div>
+  <br>
+  <div class="typing" style="animation-delay:4s">
+    > Loading Neural Network...
+  </div>
+  <br>
+  <div class="typing" style="animation-delay:8s">
+    > Access Granted ✔
+  </div>
+</div>
+
+</body>
+</html>
